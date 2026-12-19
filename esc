@@ -1,0 +1,471 @@
+[1mdiff --git a/src/il/ac/tau/cs/software1/collections/CollectionsExercise.java b/src/il/ac/tau/cs/software1/collections/CollectionsExercise.java[m
+[1mindex df736be..2576914 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/collections/CollectionsExercise.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/collections/CollectionsExercise.java[m
+[36m@@ -4,8 +4,6 @@[m [mimport java.util.List;[m
+ import java.util.Map;[m
+ import java.util.Set;[m
+ [m
+[31m-import java.util.HashMap; //Added [m
+[31m-[m
+ public class CollectionsExercise {[m
+ [m
+ 	/*[m
+[36m@@ -14,44 +12,7 @@[m [mpublic class CollectionsExercise {[m
+ 	 */[m
+ 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14[m
+ 		// TODO: implement[m
+[31m-		Map<Character, Map<String, Integer>> CountsString = new HashMap();[m
+[31m-		[m
+[31m-		Map<Character, Integer> ProcessedDicts = new HashMap<Character, Integer>(); [m
+[31m-		for (int i=0; i<mapsList.size(); i++) {[m
+[31m-			for (Character chr : mapsList.get(i).keySet()) {[m
+[31m-				if (!CountsString.containsKey(chr)) {[m
+[31m-					CountsString.put(chr, new HashMap()); [m
+[31m-				}[m
+[31m-[m
+[31m-				[m
+[31m-				[m
+[31m-				for (String string : mapsList.get(i).get(chr)) {[m
+[31m-					if (!CountsString.get(chr).containsKey(string)) {[m
+[31m-						CountsString.get(chr).put(string, 0); [m
+[31m-					}[m
+[31m-					CountsString.get(chr).put(string, CountsString.get(chr).get(string)+1); [m
+[31m-				}[m
+[31m-			}[m
+[31m-[m
+[31m-		}[m
+[31m-[m
+[31m-[m
+[31m-			for (Character chr : CountsString.keySet()) {[m
+[31m-				[m
+[31m-				int max = 0; [m
+[31m-[m
+[31m-				for (String string : CountsString.get(chr).keySet() ) {[m
+[31m-					if (max<CountsString.get(chr).get(string)) {[m
+[31m-						max = CountsString.get(chr).get(string); [m
+[31m-					}[m
+[31m-				}[m
+[31m-[m
+[31m-				ProcessedDicts.put(chr, max); [m
+[31m-			}[m
+[31m-[m
+[31m-[m
+[31m-		return ProcessedDicts; [m
+[31m-	[m
+[32m+[m		[32mreturn null;[m
+ 	}[m
+ [m
+ 	/*[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/core/GameObject.java b/src/il/ac/tau/cs/software1/core/GameObject.java[m
+[1mindex 6e34f3b..5868a6a 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/core/GameObject.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/core/GameObject.java[m
+[36m@@ -1,7 +1,5 @@[m
+ package il.ac.tau.cs.software1.core;[m
+ [m
+[31m-import java.util.ArrayList; //Added [m
+[31m-[m
+ import il.ac.tau.cs.software1.components.*;[m
+ import il.ac.tau.cs.software1.framework.*;[m
+ [m
+[36m@@ -15,7 +13,6 @@[m [mpublic abstract class GameObject {[m
+ [m
+ 	// TODO (Question 11): add a private field that holds the components of this object[m
+ [m
+[31m-	private ArrayList<IComponent> components = new ArrayList<IComponent>(); [m
+ 	private boolean shouldDelete = false;[m
+ [m
+ 	public GameObject() {[m
+[36m@@ -35,19 +32,13 @@[m [mpublic abstract class GameObject {[m
+ 	// Adds the given component to this object[m
+ 	public void addComponent(IComponent component) {[m
+ 		// TODO (Question 11): implement[m
+[31m-		this.components.add(component); [m
+ 	}[m
+ [m
+ 	// Returns the first component of this object (in the order in which the components were[m
+ 	// added) that is an instance of the given type, or null if there is no such component[m
+ 	public <T extends IComponent> T getComponent(Class<T> type) {[m
+ 		// TODO (Question 11): implement[m
+[31m-		for (int i=0; i<this.components.size(); i++) {[m
+[31m-			if (type.isInstance(this.components.get(i))) {[m
+[31m-				return type.cast(this.components.get(i)); [m
+[31m-			}[m
+[31m-		}[m
+[31m-		return null; [m
+[32m+[m		[32mreturn null;[m
+ 	}[m
+ [m
+ 	public TransformComponent getTransformComponent() {[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/core/GameObjects.java b/src/il/ac/tau/cs/software1/core/GameObjects.java[m
+[1mindex 912e907..ecacc7b 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/core/GameObjects.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/core/GameObjects.java[m
+[36m@@ -12,12 +12,6 @@[m [mpublic class GameObjects {[m
+ 	// given type, in the same order. If there are no such objects, the new list is empty.[m
+ 	public static <T extends GameObject> List<T> findAll(List<? extends GameObject> objects, Class<T> type) {[m
+ 		// TODO (Question 13): implement[m
+[31m-		List<T> typeObjects = List.of(); [m
+[31m-		for (int i=0; i<objects.size(); i++) {[m
+[31m-			if (type.isInstance(objects.get(i))) {[m
+[31m-				typeObjects.add(type.cast(objects.get(i))); [m
+[31m-			}[m
+[31m-		}[m
+[31m-		return typeObjects;[m
+[32m+[m		[32mreturn null;[m
+ 	}[m
+ }[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/pacman/PacmanPlayer.java b/src/il/ac/tau/cs/software1/pacman/PacmanPlayer.java[m
+[1mindex 7a9b4b3..ac5d7ad 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/pacman/PacmanPlayer.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/pacman/PacmanPlayer.java[m
+[36m@@ -16,13 +16,12 @@[m [mpublic class PacmanPlayer extends PacmanGameObject {[m
+ [m
+ 	// TODO (Question 12): remove this field. The InventoryComponent should be added to the[m
+ 	// player like any other component, and looked up when it is needed.[m
+[32m+[m	[32mprivate InventoryComponent inventoryComponent = new InventoryComponent();[m
+ [m
+ 	public PacmanPlayer(PacmanGridComponent initialPosition) {[m
+ 		super(initialPosition);[m
+ 		addComponent(new ImageComponent("player", DEPTH));[m
+ 		// TODO (Question 12): add an InventoryComponent to the player[m
+[31m-		this.addComponent(new InventoryComponent()); [m
+[31m-		[m
+ 	}[m
+ [m
+ 	@Override[m
+[36m@@ -50,8 +49,8 @@[m [mpublic class PacmanPlayer extends PacmanGameObject {[m
+ 		else if (other instanceof PacmanBonus) {[m
+ 			PacmanBonus bonus = (PacmanBonus) other;[m
+ 			// TODO (Question 12): look the InventoryComponent up, instead of using the field[m
+[31m-			InventoryComponent inventoryComponent = this.getComponent(InventoryComponent.class);[m
+[31m-			Inventory inventory = inventoryComponent.getInventory(); [m
+[32m+[m			[32mInventory inventory = inventoryComponent.getInventory();[m
+[32m+[m
+ 			// Collect the bonus only if we can still carry it[m
+ 			if (inventory.getTotalWeight() + bonus.getWeight() <= inventoryComponent.getMaxWeight()) {[m
+ 				bonus.getTransformComponent().position = inventoryComponent.getInventoryPosition().copy();[m
+[36m@@ -61,6 +60,11 @@[m [mpublic class PacmanPlayer extends PacmanGameObject {[m
+ 		}[m
+ 	}[m
+ [m
+[32m+[m	[32m// TODO (Question 12): remove this method[m
+[32m+[m	[32mpublic InventoryComponent getInventoryComponent() {[m
+[32m+[m		[32mreturn inventoryComponent;[m
+[32m+[m	[32m}[m
+[32m+[m
+ 	public void addScore(int bonus) {[m
+ 		score += bonus;[m
+ 		System.out.println("Score: " + String.valueOf(score));[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/polynomial/Polynomial.java b/src/il/ac/tau/cs/software1/polynomial/Polynomial.java[m
+[1mindex cb032af..7b4da6e 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/polynomial/Polynomial.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/polynomial/Polynomial.java[m
+[36m@@ -4,15 +4,14 @@[m [mpackage il.ac.tau.cs.software1.polynomial;[m
+  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n[m
+  */[m
+ public class Polynomial {[m
+[31m-	int degree;[m
+[31m-	double[] coefficients; [m
+[32m+[m
+[32m+[m	[32m// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.[m
+ [m
+ 	/*[m
+ 	 * Creates the zero polynomial: p(x) = 0 for every x.[m
+ 	 */[m
+ 	public Polynomial() {[m
+[31m-		this.degree = 0; [m
+[31m-		this.coefficients = new double[] {}; [m
+[32m+[m		[32m// TODO (Question 1): implement[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -23,18 +22,7 @@[m [mpublic class Polynomial {[m
+ 	 * @post: later changes to the given array do not change this polynomial[m
+ 	 */[m
+ 	public Polynomial(double[] coefficients) {[m
+[31m-		this.degree = coefficients.length - 1; [m
+[31m-		for (int i=this.degree; i>=0; i--) {[m
+[31m-			if (coefficients[i]!=0|this.degree==0) {[m
+[31m-				break; [m
+[31m-			}[m
+[31m-			this.degree--;[m
+[31m-		}[m
+[31m-		this.coefficients = new double[this.degree+1];[m
+[31m-		for (int i = 0; i<=this.degree; i++) {[m
+[31m-			this.coefficients[i] = coefficients[i]; [m
+[31m-[m
+[31m-		}[m
+[32m+[m		[32m// TODO (Question 1): implement[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -42,7 +30,8 @@[m [mpublic class Polynomial {[m
+ 	 * The degree of the zero polynomial is 0.[m
+ 	 */[m
+ 	public int getDegree() {[m
+[31m-		return this.degree; [m
+[32m+[m		[32m// TODO (Question 1): implement[m
+[32m+[m		[32mreturn 0;[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -52,10 +41,8 @@[m [mpublic class Polynomial {[m
+ 	 * @pre: n >= 0[m
+ 	 */[m
+ 	public double getCoefficient(int n) {[m
+[31m-		if (n>this.degree|this.coefficients.length==0) {[m
+[31m-			return 0.0; [m
+[31m-		}[m
+[31m-		return this.coefficients[n]; [m
+[32m+[m		[32m// TODO (Question 1): implement[m
+[32m+[m		[32mreturn 0.0;[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -65,29 +52,7 @@[m [mpublic class Polynomial {[m
+ 	 * @pre: n >= 0[m
+ 	 */[m
+ 	public void setCoefficient(int n, double c) {[m
+[31m-		if (this.coefficients.length==0&&c!=0) {[m
+[31m-			this.coefficients = new double[] {0}; [m
+[31m-		}[m
+[31m-		if (n<=this.degree&&this.degree!=0) {[m
+[31m-			this.coefficients[n] = c; [m
+[31m-		}[m
+[31m-		if (c==0) {[m
+[31m-			for (int i=this.coefficients.length-1; i>=0; i--) {[m
+[31m-				if (this.coefficients[i] != 0) {[m
+[31m-					break; [m
+[31m-				}[m
+[31m-				this.degree--; [m
+[31m-			}[m
+[31m-		}[m
+[31m-		if (n>this.degree&&c!=0) {[m
+[31m-			double[] ArrayPolynom = new double[n+1]; [m
+[31m-			for (int i=0; i<=this.degree; i++) {[m
+[31m-				ArrayPolynom[i] = this.coefficients[i];                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 [m
+[31m-			}[m
+[31m-			ArrayPolynom[n] = c;[m
+[31m-			this.coefficients = ArrayPolynom; [m
+[31m-			this.degree = n; [m
+[31m-		}[m
+[32m+[m		[32m// TODO (Question 2): implement[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -96,30 +61,8 @@[m [mpublic class Polynomial {[m
+ 	 * @post: this polynomial and the given polynomial are not changed[m
+ 	 */[m
+ 	public Polynomial adds(Polynomial polynomial) {[m
+[31m-[m
+[31m-		double[] coefficientsA = this.coefficients; [m
+[31m-		double[] coefficientsB = polynomial.coefficients; [m
+[31m-[m
+[31m-		if (this.degree < polynomial.degree) {[m
+[31m-			coefficientsA = polynomial.coefficients; [m
+[31m-			coefficientsB = this.coefficients; [m
+[31m-		}[m
+[31m-[m
+[31m-		int MaxDegree = Math.max(this.degree, polynomial.degree); [m
+[31m-[m
+[31m-		double[] ArrayPolynom = new double[MaxDegree+1];[m
+[31m-		[m
+[31m-		for (int i = 0; i<=MaxDegree; i++) {[m
+[31m-			if (i<coefficientsB.length) {[m
+[31m-				ArrayPolynom[i] = coefficientsA[i] + coefficientsB[i]; [m
+[31m-		[m
+[31m-			} else {[m
+[31m-				ArrayPolynom[i] = coefficientsA[i]; [m
+[31m-			}[m
+[31m-		}[m
+[31m-[m
+[31m-		return new Polynomial(ArrayPolynom); [m
+[31m-		[m
+[32m+[m		[32m// TODO (Question 3): implement[m
+[32m+[m		[32mreturn null;[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -128,29 +71,16 @@[m [mpublic class Polynomial {[m
+ 	 * @post: this polynomial is not changed[m
+ 	 */[m
+ 	public Polynomial multiply(double a) {[m
+[31m-		double[] PolynomArray = new double[this.degree+1]; [m
+[31m-		for (int i=0; i<=this.degree; i++) {[m
+[31m-			PolynomArray[i] = a*this.coefficients[i]; [m
+[31m-		}[m
+[31m-[m
+[31m-		return new Polynomial(PolynomArray); [m
+[31m-[m
+[31m-[m
+[32m+[m		[32m// TODO (Question 3): implement[m
+[32m+[m		[32mreturn null;[m
+ 	}[m
+ [m
+ 	/*[m
+ 	 * Returns the value of this polynomial for the given x.[m
+ 	 */[m
+ 	public double computePolynomial(double x) {[m
+[31m-		double answer = 0.0;[m
+[31m-		if (this.coefficients.length==0) {[m
+[31m-			return 0.0; [m
+[31m-		}[m
+[31m-		[m
+[31m-		for (int i=0; i<=this.degree; i++) {[m
+[31m-			answer = answer + this.coefficients[i]*(Math.pow(x, (double)i)); [m
+[31m-		}[m
+[31m-		return answer; [m
+[32m+[m		[32m// TODO (Question 4): implement[m
+[32m+[m		[32mreturn 0.0;[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -161,14 +91,8 @@[m [mpublic class Polynomial {[m
+ 	 * @post: this polynomial is not changed[m
+ 	 */[m
+ 	public Polynomial getFirstDerivation() {[m
+[31m-		if (this.coefficients.length==0) {[m
+[31m-			return new Polynomial(); [m
+[31m-		}[m
+[31m-		double[] ArrayPolynom = new double[this.degree+1];[m
+[31m-		for (int i=0; i<this.degree; i++) {[m
+[31m-			ArrayPolynom[i] = (i+1)*this.coefficients[i+1]; [m
+[31m-		}[m
+[31m-		return new Polynomial(ArrayPolynom); [m
+[32m+[m		[32m// TODO (Question 5): implement[m
+[32m+[m		[32mreturn null;[m
+ 	}[m
+ [m
+ 	/*[m
+[36m@@ -177,11 +101,7 @@[m [mpublic class Polynomial {[m
+ 	 * is 0, and the value of the second derivative at x is not 0.[m
+ 	 */[m
+ 	public boolean isExtrema(double x) {[m
+[31m-		Polynomial Derivation1 = this.getFirstDerivation(); [m
+[31m-		Polynomial Derivation2 = Derivation1.getFirstDerivation(); [m
+[31m-		double valueDervation1 = Derivation1.computePolynomial(x);[m
+[31m-		double valueDervation2 = Derivation2.computePolynomial(x); [m
+[31m-[m
+[31m-		return (valueDervation1==0&&valueDervation2!=0);[m
+[32m+[m		[32m// TODO (Question 6): implement[m
+[32m+[m		[32mreturn false;[m
+ 	}[m
+ }[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/riddle/a/A.java b/src/il/ac/tau/cs/software1/riddle/a/A.java[m
+[1mindex ff1e6c7..81959d8 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/riddle/a/A.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/riddle/a/A.java[m
+[36m@@ -13,7 +13,6 @@[m [mpublic class A {[m
+ [m
+ 	public void printA() {[m
+ 		System.out.println("A1");[m
+[31m-		System.out.println(this.b.getIPlus()-1);[m
+ 		System.out.println("A2");[m
+ 	}[m
+ }[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/riddle/b/A.java b/src/il/ac/tau/cs/software1/riddle/b/A.java[m
+[1mindex e07c6b5..ca6adcc 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/riddle/b/A.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/riddle/b/A.java[m
+[36m@@ -13,15 +13,15 @@[m [mpublic class A {[m
+ 	}[m
+ [m
+ 	public static void printA(B b) {[m
+[31m-		B B2 = new B(b, ""); [m
+[32m+[m		[32m/* complete */[m
+ 	}[m
+ [m
+ 	public void printA2() {[m
+[31m-		B.foo(b); [m
+[32m+[m		[32m/* complete */[m[41m [m
+ 	}[m
+ [m
+ 	public static void printA3(A a) {[m
+[31m-		a.b.methodB(a.b);[m
+[32m+[m		[32m/* complete */[m
+ 	}[m
+ 	[m
+ }[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/riddle/c/A.java b/src/il/ac/tau/cs/software1/riddle/c/A.java[m
+[1mindex b829778..2a20bc5 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/riddle/c/A.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/riddle/c/A.java[m
+[36m@@ -6,8 +6,8 @@[m [mpackage il.ac.tau.cs.software1.riddle.c;[m
+  */[m
+ public class A {[m
+ 	[m
+[31m-	private static int k = 1; //Added static [m
+[31m-	private static int l; // Added static [m
+[32m+[m	[32mprivate int k = 1;[m
+[32m+[m	[32mprivate int l;[m
+ 	[m
+ 	public A(int l) {[m
+ 		this.l=l;[m
+[36m@@ -21,17 +21,17 @@[m [mpublic class A {[m
+ 		return l;[m
+ 	}[m
+ [m
+[31m-	public static int getFirst() { //Made static [m
+[32m+[m	[32mpublic int getFirst() {[m
+ 		System.out.println("001");[m
+ 		return 1;[m
+ 	}[m
+ 	[m
+[31m-	public static int getFirst(int i) { //Made public[m
+[32m+[m	[32mprivate static int getFirst(int i) {[m
+ 		System.out.println("002");[m
+ 		return -10;[m
+ 	}[m
+ [m
+[31m-	public static double getSecond() { //Made public too [m
+[32m+[m	[32mprivate static double getSecond() {[m
+ 		System.out.println("003");[m
+ 		return 1;[m
+ 	}[m
+[36m@@ -41,17 +41,17 @@[m [mpublic class A {[m
+ 		return l+i;[m
+ 	}[m
+ [m
+[31m-	public static int getThird() { // Made static [m
+[32m+[m	[32mpublic int getThird() {[m
+ 		System.out.println("005");[m
+ 		return l;[m
+ 	}[m
+ [m
+[31m-	public static int getThird(int i) { // Changed short to int made static [m
+[32m+[m	[32mpublic short getThird(int i) {[m
+ 		System.out.println("006");[m
+ 		return k;[m
+ 	}[m
+ 	[m
+[31m-	public static int getForth() { //Made public [m
+[32m+[m	[32mprivate static int getForth() {[m
+ 		System.out.println("007");[m
+ 		return getForth(0);[m
+ 	}[m
+[1mdiff --git a/src/il/ac/tau/cs/software1/riddle/d/A.java b/src/il/ac/tau/cs/software1/riddle/d/A.java[m
+[1mindex 38a19cc..9160531 100644[m
+[1m--- a/src/il/ac/tau/cs/software1/riddle/d/A.java[m
+[1m+++ b/src/il/ac/tau/cs/software1/riddle/d/A.java[m
+[36m@@ -19,16 +19,16 @@[m [mpublic class A {[m
+ [m
+ 	private static void setTheBs(B b1, B b2, B b3, B b4) {[m
+ 		int k = 5;[m
+[31m-		b1.setI(B.I); // replace made k B.I[m
+[32m+[m		[32mb1.setI(k); // replace[m
+ 		for (int j = 0; j < 11; j++) {[m
+ 			if (j > b1.getI()[m
+ 					&& (j == 2 || j == 3 || j == 5 || j == 7)) {[m
+[31m-				b2.setI(j); // replace made B.I j [m
+[32m+[m				[32mb2.setI(B.I); // replace[m
+ 				break;[m
+ 			}[m
+ 		}[m
+ 		A a = new A();[m
+[31m-		b3.setI(k); // replace ||made j k [m
+[32m+[m		[32mb3.setI(j); // replace[m
+ 		a.instanceSetTheBs(b1, b3, b4, k);[m
+ 	}[m
+ [m
