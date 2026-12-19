@@ -14,13 +14,9 @@ public class PacmanPlayer extends PacmanGameObject {
 
 	protected int score = 0;
 
-	// TODO (Question 12): remove this field. The InventoryComponent should be added to the
-	// player like any other component, and looked up when it is needed.
-
 	public PacmanPlayer(PacmanGridComponent initialPosition) {
 		super(initialPosition);
 		addComponent(new ImageComponent("player", DEPTH));
-		// TODO (Question 12): add an InventoryComponent to the player
 		this.addComponent(new InventoryComponent()); 
 		
 	}
@@ -49,7 +45,6 @@ public class PacmanPlayer extends PacmanGameObject {
 
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
-			// TODO (Question 12): look the InventoryComponent up, instead of using the field
 			InventoryComponent inventoryComponent = this.getComponent(InventoryComponent.class);
 			Inventory inventory = inventoryComponent.getInventory(); 
 			// Collect the bonus only if we can still carry it

@@ -5,6 +5,9 @@ import java.util.Map;
 import java.util.Set;
 
 import java.util.HashMap; //Added 
+import java.util.Collections;
+import java.util.Comparator;//Added 
+import java.util.ArrayList; //Added 
 
 public class CollectionsExercise {
 
@@ -13,7 +16,6 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
 		Map<Character, Map<String, Integer>> CountsString = new HashMap();
 		
 		Map<Character, Integer> ProcessedDicts = new HashMap<Character, Integer>(); 
@@ -60,7 +62,21 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> lstSorted = new ArrayList<Integer>(lst); 
+		class Compare<Integer> implements Comparator<Integer>{
+			public int compare(Integer x, Integer y) {
+				if (Math.cos((int)x%p) < Math.cos((int)y%p)) {
+					return -1; 
+				}
+				if (Math.cos((int)x%p) == Math.cos((int)y%p)) {
+					return 0; 
+				}
+				return 1;
+			}
+		}
+
+		Collections.sort(lstSorted, new Compare<Integer>()); 
+		return lstSorted; 
+		
 	}
 }

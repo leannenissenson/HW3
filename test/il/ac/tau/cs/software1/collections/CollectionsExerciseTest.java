@@ -43,7 +43,8 @@ class CollectionsExerciseTest {
                 Map.of('x', Set.of("a"), 'y', Set.of("q")),
                 Map.of('x', Set.of("c", "a"), 'y', Set.of("r")));
 
-        // 'x' is mapped to "a" in all three dictionaries, and 'y' to three different strings
+        // 'x' is mapped to "a" in all three dictionaries, and 'y' to three different
+        // strings
         assertEquals(Map.of('x', 3, 'y', 1), CollectionsExercise.processDicts(mapsList));
     }
 
@@ -51,11 +52,22 @@ class CollectionsExerciseTest {
 
     @Test
     void q15_weirdSort() {
-        // The remainders modulo 7 are:     1, 2, 3, 3,  0
+        // The remainders modulo 7 are: 1, 2, 3, 3, 0
         List<Integer> numbers = List.of(1, 2, 3, 10, 14);
 
-        // cos(3) < cos(2) < cos(1) < cos(0), and 3 stays before 10, as in the given list
+        // cos(3) < cos(2) < cos(1) < cos(0), and 3 stays before 10, as in the given
+        // list
         assertEquals(List.of(3, 10, 2, 1, 14), CollectionsExercise.weirdSort(numbers, 7));
+    }
+
+    @Test
+    void q15_weirdSort2() {
+        // The remainders modulo 7 are: 1, 2, 3, 3, 0
+        List<Integer> numbers = List.of();
+
+        // cos(3) < cos(2) < cos(1) < cos(0), and 3 stays before 10, as in the given
+        // list
+        assertEquals(List.of(), CollectionsExercise.weirdSort(numbers, 7));
     }
 
     @Test
