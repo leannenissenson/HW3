@@ -27,6 +27,101 @@ import il.ac.tau.cs.software1.pacman.PacmanSceneReader;
 @TestMethodOrder(MethodOrderer.MethodName.class)
 class GameObjectsTest {
 
+    @Test
+    void q13_findsSubtypesInOrderAndExcludesSiblings() {
+        PacmanBonusDot dot1 = new PacmanBonusDot(new PacmanGridComponent(0, 0));
+        PacmanObstacle wall = new PacmanObstacle(new PacmanGridComponent(1, 0));
+        PacmanBonusCherry cherry = new PacmanBonusCherry(new PacmanGridComponent(2, 0));
+        PacmanPlayer player = new PacmanPlayer(new PacmanGridComponent(3, 0));
+        PacmanBonusDot dot2 = new PacmanBonusDot(new PacmanGridComponent(4, 0));
+
+        List<GameObject> objects = List.of(dot1, wall, cherry, player, dot2);
+
+        List<PacmanBonus> bonuses = GameObjects.findAll(objects, PacmanBonus.class);
+        assertEquals(3, bonuses.size());
+        assertSame(dot1, bonuses.get(0));
+        assertSame(cherry, bonuses.get(1));
+        assertSame(dot2, bonuses.get(2));
+
+        // Sibling subtype should not be included
+        List<PacmanBonusDot> dots = GameObjects.findAll(objects, PacmanBonusDot.class);
+        assertEquals(2, dots.size());
+        assertSame(dot1, dots.get(0));
+        assertSame(dot2, dots.get(1));
+
+        List<PacmanGameObject> allPacman = GameObjects.findAll(objects, PacmanGameObject.class);
+        assertEquals(5, allPacman.size());
+    }
+
+    @Test
+    void q13_worksWithUnmodifiableInputList() {
+        PacmanObstacle wall = new PacmanObstacle(new PacmanGridComponent(0, 0));
+        PacmanBonusDot dot = new PacmanBonusDot(new PacmanGridComponent(1, 0));
+        List<GameObject> immutable = List.of(wall, dot);
+
+        List<PacmanBonusDot> dots = GameObjects.findAll(immutable, PacmanBonusDot.class);
+
+        assertEquals(1, dots.size());
+        assertSame(dot, dots.get(0));
+    }
+
+    @Test
+    void q13_returnedListIsIndependentFromLaterInputChanges() {
+        PacmanBonusDot dot1 = new PacmanBonusDot(new PacmanGridComponent(0, 0));
+        PacmanBonusDot dot2 = new PacmanBonusDot(new PacmanGridComponent(1, 0));
+        List<GameObject> objects = new ArrayList<>();
+        objects.add(dot1);
+
+        List<PacmanBonusDot> dots = GameObjects.findAll(objects, PacmanBonusDot.class);
+        objects.add(dot2);
+        objects.remove(dot1);
+
+        assertEquals(1, dots.size());
+        assertSame(dot1, dots.get(0));
+    }
+
+    @Test
+    void q13_keepsDuplicateReferences() {
+        PacmanBonusDot dot = new PacmanBonusDot(new PacmanGridComponent(0, 0));
+        List<GameObject> objects = List.of(dot, new PacmanObstacle(new PacmanGridComponent(1, 0)), dot);
+
+        List<PacmanBonusDot> dots = GameObjects.findAll(objects, PacmanBonusDot.class);
+
+        assertEquals(2, dots.size());
+        assertSame(dot, dots.get(0));
+        assertSame(dot, dots.get(1));
+    }
+
+    @Test
+    void q13_worksWithNarrowSubtypeList() {
+        PacmanBonusDot dot = new PacmanBonusDot(new PacmanGridComponent(0, 0));
+        List<PacmanBonusDot> onlyDots = List.of(dot);
+
+        List<PacmanBonus> asBonus = GameObjects.findAll(onlyDots, PacmanBonus.class);
+        List<GameObject> asGameObject = GameObjects.findAll(onlyDots, GameObject.class);
+
+        assertEquals(1, asBonus.size());
+        assertSame(dot, asBonus.get(0));
+        assertEquals(1, asGameObject.size());
+        assertSame(dot, asGameObject.get(0));
+    }
+
+    @Test
+    void q13_ignoresNullElements() {
+        // Catches implementations using obj.getClass() instead of type.isInstance(obj)
+        // (Remove if your assignment spec forbids nulls in the list.)
+        PacmanObstacle wall = new PacmanObstacle(new PacmanGridComponent(0, 0));
+        List<GameObject> objects = new ArrayList<>();
+        objects.add(null);
+        objects.add(wall);
+        objects.add(null);
+
+        List<PacmanObstacle> walls = GameObjects.findAll(objects, PacmanObstacle.class);
+        assertEquals(1, walls.size());
+        assertSame(wall, walls.get(0));
+        assertTrue(GameObjects.findAll(objects, PacmanPlayer.class).isEmpty());
+    }
+
     private static final String SCENE = "resources/scenes/second.txt";
 
     @Test

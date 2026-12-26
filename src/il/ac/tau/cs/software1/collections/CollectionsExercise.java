@@ -16,13 +16,13 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		Map<Character, Map<String, Integer>> CountsString = new HashMap();
+		Map<Character, Map<String, Integer>> CountsString = new HashMap<Character, Map<String, Integer>>();
 		
 		Map<Character, Integer> ProcessedDicts = new HashMap<Character, Integer>(); 
 		for (int i=0; i<mapsList.size(); i++) {
 			for (Character chr : mapsList.get(i).keySet()) {
 				if (!CountsString.containsKey(chr)) {
-					CountsString.put(chr, new HashMap()); 
+					CountsString.put(chr, new HashMap<String, Integer>()); 
 				}
 
 				
@@ -63,19 +63,13 @@ public class CollectionsExercise {
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
 		List<Integer> lstSorted = new ArrayList<Integer>(lst); 
-		class Compare<Integer> implements Comparator<Integer>{
+		class Compare implements Comparator<Integer>{
+			@Override 
 			public int compare(Integer x, Integer y) {
-				if (Math.cos((int)x%p) < Math.cos((int)y%p)) {
-					return -1; 
-				}
-				if (Math.cos((int)x%p) == Math.cos((int)y%p)) {
-					return 0; 
-				}
-				return 1;
+				return Double.compare(Math.cos(x%p), Math.cos(y%p));
 			}
 		}
-
-		Collections.sort(lstSorted, new Compare<Integer>()); 
+		Collections.sort(lstSorted, new Compare()); 
 		return lstSorted; 
 		
 	}

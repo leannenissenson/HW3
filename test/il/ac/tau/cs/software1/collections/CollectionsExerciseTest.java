@@ -48,7 +48,61 @@ class CollectionsExerciseTest {
         assertEquals(Map.of('x', 3, 'y', 1), CollectionsExercise.processDicts(mapsList));
     }
 
+    
+
     // ----------------------------------------------------------- Question 15
+
+
+    // ----------------------------------------------------------- Question 14
+
+    @Test
+    void q14_processDictsSingleDict() {
+        List mapsList = List.of(
+                Map.of('a', Set.of("one", "two", "three")));
+
+        assertEquals(Map.of('a', 1), CollectionsExercise.processDicts(mapsList));
+    }
+
+    @Test
+    void q14_processDictsCountsPerKeyIndependently() {
+        List mapsList = List.of(
+                Map.of('a', Set.of("same"), 'b', Set.of("same")),
+                Map.of('a', Set.of("same")),
+                Map.of('b', Set.of("other")));
+
+        // "same" is counted separately for 'a' (2) and 'b' (1)
+        assertEquals(Map.of('a', 2, 'b', 1), CollectionsExercise.processDicts(mapsList));
+    }
+
+    @Test
+    void q14_processDictsWithEmptyMaps() {
+        List mapsList = List.of(
+                Map.of(),
+                Map.of('a', Set.of("hi")),
+                Map.of());
+
+        assertEquals(Map.of('a', 1), CollectionsExercise.processDicts(mapsList));
+        assertEquals(Map.of(), CollectionsExercise.processDicts(List.of(Map.of())));
+    }
+
+    @Test
+    void q14_processDictsTieForMaxString() {
+        List mapsList = List.of(
+                Map.of('a', Set.of("x", "y")),
+                Map.of('a', Set.of("x", "y")));
+
+        assertEquals(Map.of('a', 2), CollectionsExercise.processDicts(mapsList));
+    }
+
+    @Test
+    void q14_processDictsEmptySetValue() {
+        List mapsList = List.of(
+                Map.of('a', Set.of()),
+                Map.of('b', Set.of("hi")));
+
+        // Verify expected behavior if your spec keeps keys with empty sets mapped to 0
+        assertEquals(Map.of('a', 0, 'b', 1), CollectionsExercise.processDicts(mapsList));
+    }
 
     @Test
     void q15_weirdSort() {

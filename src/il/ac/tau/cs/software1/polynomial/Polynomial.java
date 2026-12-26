@@ -12,7 +12,7 @@ public class Polynomial {
 	 */
 	public Polynomial() {
 		this.degree = 0; 
-		this.coefficients = new double[] {}; 
+		this.coefficients = new double[] {0.0}; 
 	}
 
 	/*
@@ -23,6 +23,11 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
+		if (coefficients.length==0) { 
+			this.coefficients = new double[]{0.0}; 
+			this.degree = 0; 
+		} 
+		else {
 		this.degree = coefficients.length - 1; 
 		for (int i=this.degree; i>=0; i--) {
 			if (coefficients[i]!=0|this.degree==0) {
@@ -35,6 +40,7 @@ public class Polynomial {
 			this.coefficients[i] = coefficients[i]; 
 
 		}
+	}
 	}
 
 	/*
@@ -68,16 +74,19 @@ public class Polynomial {
 		if (this.coefficients.length==0&&c!=0) {
 			this.coefficients = new double[] {0}; 
 		}
-		if (n<=this.degree&&this.degree!=0) {
+		if (n<=this.degree) {
 			this.coefficients[n] = c; 
 		}
 		if (c==0) {
 			for (int i=this.coefficients.length-1; i>=0; i--) {
-				if (this.coefficients[i] != 0) {
+				if (this.coefficients[i] != 0|this.degree==0) {
 					break; 
 				}
 				this.degree--; 
 			}
+			Polynomial polynom = new Polynomial(this.coefficients); 
+			this.coefficients = polynom.coefficients; 
+			this.degree = polynom.degree; 
 		}
 		if (n>this.degree&&c!=0) {
 			double[] ArrayPolynom = new double[n+1]; 

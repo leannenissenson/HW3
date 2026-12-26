@@ -52,6 +52,295 @@ class PolynomialTest {
         // A constant is a polynomial of degree 0
         assertEquals(0, new Polynomial(new double[]{7.0}).getDegree());
     }
+    // ------------------------------------------------------------ Question 1
+
+    @Test
+    void q1_allZeroAndEmptyArraysHaveDegreeZero() {
+        Polynomial allZeros = new Polynomial(new double[]{0.0, 0.0, 0.0});
+        assertEquals(0, allZeros.getDegree());
+        assertCoefficients(allZeros, 0.0);
+
+        Polynomial empty = new Polynomial(new double[]{});
+        assertEquals(0, empty.getDegree());
+        assertCoefficients(empty, 0.0);
+    }
+
+    @Test
+    void q1_negativeAndSparseCoefficients() {
+        Polynomial p = new Polynomial(new double[]{-1.5, 0.0, 0.0, -4.0});
+        assertEquals(3, p.getDegree());
+        assertCoefficients(p, -1.5, 0.0, 0.0, -4.0);
+    }
+
+    // ------------------------------------------------------------ Question 2
+
+    @Test
+    void q2_setLeadingCoefficientToZeroLowersDegree() {
+        Polynomial p = new Polynomial(new double[]{3.0, 0.0, 0.0, 5.0}); // 3 + 5x^3
+        p.setCoefficient(3, 0.0); // now just 3
+        assertEquals(0, p.getDegree());
+        assertCoefficients(p, 3.0);
+
+        p.setCoefficient(0, 0.0); // now zero polynomial
+        assertEquals(0, p.getDegree());
+        assertCoefficients(p, 0.0);
+    }
+
+    @Test
+    void q2_setCoefficientOnZeroPolynomial() {
+        Polynomial p = new Polynomial();
+        p.setCoefficient(5, 0.0); // setting a zero beyond degree keeps degree 0
+        assertEquals(0, p.getDegree());
+
+        p.setCoefficient(4, -2.0); // -2x^4
+        assertEquals(4, p.getDegree());
+        assertCoefficients(p, 0.0, 0.0, 0.0, 0.0, -2.0);
+    }
+
+    // ------------------------------------------------------------ Question 2
+
+    @Test
+    void q2_setCoefficientGrowAndCollapseAcrossGaps() {
+        Polynomial p = new Polynomial(); // 0
+        p.setCoefficient(6, 1.0);      // x^6
+        p.setCoefficient(3, 2.0);      // 2x^3 + x^6
+        assertEquals(6, p.getDegree());
+
+        p.setCoefficient(6, 0.0);      // drops over 0x^5, 0x^4 straight to degree 3
+        assertEquals(3, p.getDegree());
+        assertCoefficients(p, 0.0, 0.0, 0.0, 2.0);
+
+        p.setCoefficient(3, 0.0);      // drops straight to zero polynomial
+        assertEquals(0, p.getDegree());
+        assertCoefficients(p, 0.0);
+    }
+
+    @Test
+    void q2_setCoefficientOverwriteExistingTerm() {
+        Polynomial p = new Polynomial(new double[]{1.0, 0.0, 3.0});
+        p.setCoefficient(2, -5.0);
+        assertEquals(2, p.getDegree());
+        assertCoefficients(p, 1.0, 0.0, -5.0);
+
+        p.setCoefficient(2, 0.0);
+        assertEquals(0, p.getDegree());
+        assertCoefficients(p, 1.0);
+    }
+
+    // ------------------------------------------------------------ Question 3
+
+    @Test
+    void q3_addsMultipleLeadingTermsCancelLeavingGaps() {
+        // x^3 + (-x - x^3) = -x (degree drops from 3 to 1)
+        Polynomial a = new Polynomial(new double[]{0.0, 0.0, 0.0, 1.0});
+        Polynomial b = new Polynomial(new double[]{0.0, -1.0, 0.0, -1.0});
+        Polynomial sum1 = a.adds(b);
+        assertEquals(1, sum1.getDegree());
+        assertCoefficients(sum1, 0.0, -1.0);
+
+        // (1 + 2x^2 + 3x^3 + 4x^4) + (-3x^3 - 4x^4) = 1 + 2x^2 (degree drops from 4 to 2)
+        Polynomial c = new Polynomial(new double[]{1.0, 0.0, 2.0, 3.0, 4.0});
+        Polynomial d = new Polynomial(new double[]{0.0, 0.0, 0.0, -3.0, -4.0});
+        Polynomial sum2 = c.adds(d);
+        assertEquals(2, sum2.getDegree());
+        assertCoefficients(sum2, 1.0, 0.0, 2.0);
+
+        // x^5 + (1 - x^5) = 1 (degree drops from 5 to 0)
+        Polynomial e = new Polynomial(new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 1.0});
+        Polynomial f = new Polynomial(new double[]{1.0, 0.0, 0.0, 0.0, 0.0, -1.0});
+        Polynomial sum3 = e.adds(f);
+        assertEquals(0, sum3.getDegree());
+        assertCoefficients(sum3, 1.0);
+    }
+
+    @Test
+    void q3_mutatingResultDoesNotAffectOriginals() {
+        Polynomial p1 = new Polynomial(new double[]{1.0, 2.0, 3.0});
+        Polynomial p2 = new Polynomial(new double[]{4.0, 5.0});
+
+        Polynomial sum = p1.adds(p2);
+        sum.setCoefficient(0, 999.0);
+        sum.setCoefficient(5, 888.0);
+        assertCoefficients(p1, 1.0, 2.0, 3.0);
+        assertCoefficients(p2, 4.0, 5.0);
+
+        Polynomial scaled = p1.multiply(2.0);
+        scaled.setCoefficient(1, -999.0);
+        assertCoefficients(p1, 1.0, 2.0, 3.0);
+    }
+
+    @Test
+    void q3_multiplyByZeroThenAdd() {
+        Polynomial p = new Polynomial(new double[]{0.0, 0.0, 5.0});
+        Polynomial zero = p.multiply(0.0);
+        assertEquals(0, zero.getDegree());
+        assertCoefficients(zero, 0.0);
+
+        assertEquals(2, p.adds(zero).getDegree());
+        assertCoefficients(p.adds(zero), 0.0, 0.0, 5.0);
+    }
+
+    // ------------------------------------------------------------ Question 4
+
+    @Test
+    void q4_computePolynomialAfterDegreeDrop() {
+        // x^3 + (-x - x^3) = -x
+        Polynomial p = new Polynomial(new double[]{0.0, 0.0, 0.0, 1.0})
+                .adds(new Polynomial(new double[]{0.0, -1.0, 0.0, -1.0}));
+        assertEquals(-3.5, p.computePolynomial(3.5), EPSILON);
+        assertEquals(2.0, p.computePolynomial(-2.0), EPSILON);
+        assertEquals(0.0, p.computePolynomial(0.0), EPSILON);
+    }
+
+    // ------------------------------------------------------------ Question 5
+
+    @Test
+    void q5_repeatedDerivativesDownToZero() {
+        Polynomial p = new Polynomial(new double[]{1.0, 0.0, 0.0, 1.0}); // 1 + x^3
+
+        Polynomial d1 = p.getFirstDerivation();  // 3x^2
+        assertEquals(2, d1.getDegree());
+        assertCoefficients(d1, 0.0, 0.0, 3.0);
+
+        Polynomial d2 = d1.getFirstDerivation(); // 6x
+        assertEquals(1, d2.getDegree());
+        assertCoefficients(d2, 0.0, 6.0);
+
+        Polynomial d3 = d2.getFirstDerivation(); // 6
+        assertEquals(0, d3.getDegree());
+        assertCoefficients(d3, 6.0);
+
+        Polynomial d4 = d3.getFirstDerivation(); // 0
+        assertEquals(0, d4.getDegree());
+        assertCoefficients(d4, 0.0);
+
+        Polynomial d5 = d4.getFirstDerivation(); // 0
+        assertEquals(0, d5.getDegree());
+        assertCoefficients(d5, 0.0);
+    }
+
+    // ------------------------------------------------------------ Question 6
+
+    @Test
+    void q6_isExtremaAfterCancellationAndZeroSecondDerivative() {
+        // x^3 + (x^2 - 2x - x^3) = x^2 - 2x -> minimum at x = 1
+        Polynomial p = new Polynomial(new double[]{0.0, 0.0, 0.0, 1.0})
+                .adds(new Polynomial(new double[]{0.0, -2.0, 1.0, -1.0}));
+        assertEquals(2, p.getDegree());
+        assertTrue(p.isExtrema(1.0));
+        assertFalse(p.isExtrema(0.0));
+
+        // x^4: f'(0) = 0 and f''(0) = 0, so the second-derivative test returns false
+        Polynomial quartic = new Polynomial(new double[]{0.0, 0.0, 0.0, 0.0, 1.0});
+        assertFalse(quartic.isExtrema(0.0));
+    }
+
+    @Test
+    void q2_setMiddleCoefficientDoesNotChangeDegree() {
+        Polynomial p = new Polynomial(new double[]{1.0, 2.0, 3.0});
+        p.setCoefficient(1, 0.0);
+        assertEquals(2, p.getDegree());
+        assertCoefficients(p, 1.0, 0.0, 3.0);
+    }
+
+    // ------------------------------------------------------------ Question 3
+
+    @Test
+    void q3_multiplyByNegativeAndZeroPolynomial() {
+        Polynomial p = new Polynomial(new double[]{2.0, -4.0, 6.0});
+        Polynomial scaled = p.multiply(-0.5);
+        assertCoefficients(scaled, -1.0, 2.0, -3.0);
+        assertEquals(2, scaled.getDegree());
+        assertCoefficients(p, 2.0, -4.0, 6.0);
+
+        Polynomial zero = new Polynomial().multiply(7.0);
+        assertEquals(0, zero.getDegree());
+        assertCoefficients(zero, 0.0);
+    }
+
+    @Test
+    void q3_addsCancelsCompletelyToZeroPolynomial() {
+        Polynomial p = new Polynomial(new double[]{1.0, -2.0, 3.0});
+        Polynomial sum = p.adds(p.multiply(-1.0));
+        assertEquals(0, sum.getDegree());
+        assertCoefficients(sum, 0.0);
+    }
+
+    @Test
+    void q3_addsWithZeroPolynomial() {
+        Polynomial p = new Polynomial(new double[]{1.0, 2.0, 3.0});
+        Polynomial zero = new Polynomial();
+
+        assertCoefficients(p.adds(zero), 1.0, 2.0, 3.0);
+        assertCoefficients(zero.adds(p), 1.0, 2.0, 3.0);
+    }
+
+    // ------------------------------------------------------------ Question 4
+
+    @Test
+    void q4_computePolynomialConstantAndNegativeValues() {
+        Polynomial constant = new Polynomial(new double[]{7.5});
+        assertEquals(7.5, constant.computePolynomial(-10.0), EPSILON);
+        assertEquals(7.5, constant.computePolynomial(0.0), EPSILON);
+        assertEquals(7.5, constant.computePolynomial(4.2), EPSILON);
+
+        // -2 + 0x + x^3 at x = -2 is -2 - 8 = -10
+        Polynomial p = new Polynomial(new double[]{-2.0, 0.0, 0.0, 1.0});
+        assertEquals(-10.0, p.computePolynomial(-2.0), EPSILON);
+    }
+
+    // ------------------------------------------------------------ Question 5
+
+    @Test
+    void q5_derivativeEdgeCases() {
+        // Zero polynomial -> zero polynomial
+        Polynomial zeroDeriv = new Polynomial().getFirstDerivation();
+        assertEquals(0, zeroDeriv.getDegree());
+        assertCoefficients(zeroDeriv, 0.0);
+
+        // Linear: 5 + 3x -> 3
+        Polynomial linearDeriv = new Polynomial(new double[]{5.0, 3.0}).getFirstDerivation();
+        assertEquals(0, linearDeriv.getDegree());
+        assertCoefficients(linearDeriv, 3.0);
+
+        // Cubic with gaps: 2x^3 -> 6x^2
+        Polynomial cubicDeriv = new Polynomial(new double[]{0.0, 0.0, 0.0, 2.0}).getFirstDerivation();
+        assertEquals(2, cubicDeriv.getDegree());
+        assertCoefficients(cubicDeriv, 0.0, 0.0, 6.0);
+    }
+
+    // ------------------------------------------------------------ Question 6
+
+    @Test
+    void q6_isExtremaMaximum() {
+        // -x^2 + 4x has a local maximum at x = 2
+        Polynomial p = new Polynomial(new double[]{0.0, 4.0, -1.0});
+        assertTrue(p.isExtrema(2.0));
+        assertFalse(p.isExtrema(0.0));
+        assertFalse(p.isExtrema(-2.0));
+    }
+
+    @Test
+    void q6_isExtremaMultipleExtremaAndInflection() {
+        // x^3 - 3x: f'(x) = 3x^2 - 3 = 0 at x = -1 (max) and x = 1 (min); inflection at x = 0
+        Polynomial p = new Polynomial(new double[]{0.0, -3.0, 0.0, 1.0});
+        assertTrue(p.isExtrema(-1.0));
+        assertTrue(p.isExtrema(1.0));
+        assertFalse(p.isExtrema(0.0));
+        assertFalse(p.isExtrema(2.0));
+    }
+
+    @Test
+    void q6_isExtremaConstantAndLinearAreFalse() {
+        Polynomial constant = new Polynomial(new double[]{5.0});
+        assertFalse(constant.isExtrema(0.0));
+        assertFalse(constant.isExtrema(3.0));
+
+        Polynomial linear = new Polynomial(new double[]{1.0, 2.0});
+        assertFalse(linear.isExtrema(0.0));
+        assertFalse(linear.isExtrema(-0.5));
+    }
+    
 
     @Test
     void q1_constructorKeepsItsOwnCopyOfTheArray() {
